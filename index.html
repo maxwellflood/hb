@@ -16,6 +16,8 @@
     <link rel="stylesheet" href="styles/insert-word-styles.css" />
     <link rel="stylesheet" href="styles/expand-image-styles.css" />
     <link rel="stylesheet" href="styles/switch-nav-styles.css" />
+    <link rel="stylesheet" href="styles/pie-styles.css" />
+    <link rel="stylesheet" href="styles/bubble-styles.css" />
     <link rel="shortcut icon" href="favicon_blue.png" type="image/x-icon" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
@@ -46,6 +48,11 @@
           <p class="txt-secondary">Paragraph text large</p>
           <p class="txt-secondary">Paragraph text</p>
           <p class="txt-secondary">Paragraph text small</p>
+          <!-- Answer text - the answer on a draggable or swipe card (Bingo,
+               Dropper, Dragger, Tosser) and on a Bubble. No class of its own:
+               components apply the --answer-text-* tokens (styles.css). Inline
+               here for the demo only. -->
+          <p style="font-family: var(--answer-text-family); font-size: var(--answer-text-size); font-weight: var(--answer-text-weight); line-height: 1.4; letter-spacing: -0.02em;">Answer text</p>
           <!-- Aside labels - small italic notes between parts of a question -->
           <p class="label-aside">Aside label - .label-aside</p>
           <p class="label-aside-instruction">Aside instruction label - .label-aside-instruction</p>
@@ -1131,6 +1138,13 @@
             A tab bar made of switch buttons. The active button sits on a white pill;
             the others are bare on the grey track. Each button is icon + text, or icon
             only where space is tight.
+          </p>
+          <p class="txt-secondary">
+            In situ:
+            <a class="doc-link" href="home.html">home.html</a> ·
+            <a class="doc-link" href="home-switch-nav-home.html">home-switch-nav-home.html</a> ·
+            <a class="doc-link" href="home-switch-nav-about.html">home-switch-nav-about.html</a> ·
+            <a class="doc-link" href="home-switch-nav-icons.html">home-switch-nav-icons.html</a>
           </p>
         </div>
 
@@ -4013,6 +4027,328 @@
 
       </div>
       <!-- SECTION END: Dragger -->
+
+      <!-- ============================================================
+           SECTION: Pie
+           Share-of-100% question type. The options are slices of one stacked
+           bar; the respondent drags the dividers between slices up or down to
+           resize them. Each divider moves only the two slices either side.
+
+             .answer-arena-section / .answer-arena  - shared arena (styles.css)
+             └── .pie                                - fills the arena edge to edge
+                   ├── .pie-slice (x n)               - one option, --pie-share (0-100)
+                   │     ├── .pie-slice__details       - label chip (swatch + name)
+                   │     ├── .pie-slice__bar           - coloured bar + percentage chip
+                   │     └── .pie-slice__control-column - empty; the divider controls sit over it
+                   └── .pie-divider (x n - 1)         - 1px line between two slices
+                         └── .pie-divider__controls    - lock + grab handle
+
+           Each slice carries data-option (1-n, top to bottom). Its share is the
+           value logged to the back end; the shares always total 100.
+
+           Static - no JavaScript. The host app updates --pie-share, the
+           percentage text and the grab handle's aria-valuenow / -valuetext as a
+           divider moves, and applies .icon-btn-grab--dragging and
+           .pie-divider--locked. Divider 3 below is shown locked.
+
+           Requires styles/pie-styles.css.
+           ============================================================ -->
+      <div class="container u-mb-lg">
+
+        <div class="u-mb-rg">
+          <h2 class="txt-secondary">Pie</h2>
+          <p class="txt-secondary">
+            The respondent shares 100% between the options by dragging the dividers between
+            slices. The lock pins a divider in place; the divider between Channel 4 and Netflix
+            is shown locked. Lock and grab buttons and chips are documented above.
+          </p>
+          <p class="txt-secondary">
+            In situ:
+            <a class="doc-link" href="pie.html">pie.html</a> ·
+            <a class="doc-link" href="pie-demo.html">pie-demo.html</a> (working drag)
+          </p>
+        </div>
+
+        <div class="border-wrapper u-p-sm u-mb-rg">
+          <!-- START: Pie - four options, divider 3 locked
+               Fixed height here is reference-page only; in the app .answer-arena-section
+               flexes to fill the space left below the question. -->
+          <div class="answer-arena-section" style="height: 420px; padding: 0;">
+            <div class="answer-arena">
+              <div class="pie" role="group" aria-label="How do you split your viewing time?">
+                <!-- Slice 1 - BBC -->
+                <div class="pie-slice pie-slice--colour-1" data-option="1" style="--pie-share: 25">
+                  <div class="pie-slice__details">
+                    <div class="chip pie-slice__label">
+                      <span class="chip__swatch" aria-hidden="true"></span>
+                      <span class="pie-slice__name">BBC</span>
+                    </div>
+                  </div>
+                  <div class="pie-slice__bar">
+                    <span class="chip pie-slice__percentage">25%</span>
+                  </div>
+                  <div class="pie-slice__control-column"></div>
+                </div>
+
+                <!-- Divider 1 - between BBC and ITV -->
+                <div class="pie-divider">
+                  <div class="pie-divider__controls">
+                    <button
+                      class="icon-btn icon-btn-lock pie-divider__lock"
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Lock the divider between BBC and ITV"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 12.5C13.1046 12.5 14 13.3954 14 14.5C14 15.2398 13.5971 15.8835 13 16.2295V17.5C13 18.0523 12.5523 18.5 12 18.5C11.4477 18.5 11 18.0523 11 17.5V16.2295C10.4029 15.8835 10 15.2398 10 14.5C10 13.3954 10.8954 12.5 12 12.5Z" fill="currentColor" />
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C15.0376 1 17.5 3.46244 17.5 6.5V8.2666C19.1979 8.75375 20.4824 10.231 20.7236 12.0215C20.8722 13.1252 21 14.295 21 15.5C21 16.705 20.8722 17.8748 20.7236 18.9785C20.4363 21.111 18.6691 22.799 16.4863 22.8994C15.054 22.9652 13.5996 23 12 23C10.4004 23 8.94601 22.9652 7.51367 22.8994C5.33093 22.799 3.56363 21.111 3.27637 18.9785C3.12775 17.8747 3 16.705 3 15.5C3 14.295 3.12775 13.1253 3.27637 12.0215C3.51756 10.231 4.80215 8.75375 6.5 8.2666V6.5C6.5 3.46244 8.96243 1.00001 12 1ZM12 10C10.4302 10 9.00634 10.0333 7.60547 10.0977C6.42135 10.1521 5.42141 11.0812 5.25879 12.2891C5.1139 13.3652 5 14.4299 5 15.5C5 16.5701 5.1139 17.6348 5.25879 18.7109C5.42141 19.9188 6.42135 20.8479 7.60547 20.9023C9.00636 20.9667 10.4302 21 12 21C13.5698 21 14.9937 20.9667 16.3945 20.9023C17.5787 20.8478 18.5786 19.9188 18.7412 18.7109C18.886 17.6348 19 16.5701 19 15.5C19 14.4299 18.886 13.3652 18.7412 12.2891C18.5786 11.0812 17.5787 10.1522 16.3945 10.0977C14.9937 10.0333 13.5698 10 12 10ZM12 3C10.067 3.00001 8.5 4.56701 8.5 6.5V8.05957C9.61794 8.01987 10.7658 8 12 8C13.2342 8 14.3821 8.01987 15.5 8.05957V6.5C15.5 4.567 13.933 3 12 3Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div
+                      class="icon-btn icon-btn-grab pie-divider__grab"
+                      role="slider"
+                      tabindex="0"
+                      aria-orientation="vertical"
+                      aria-label="Divider between BBC and ITV"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="25"
+                      aria-valuetext="BBC 25%, ITV 25%"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12.1291 2.00586C12.44 2.03207 12.7136 2.14322 12.9259 2.25684C13.1766 2.39103 13.4136 2.56738 13.6281 2.75C14.0562 3.1147 14.4894 3.58765 14.881 4.0498C15.2764 4.51642 15.6602 5.00805 15.9806 5.41602C16.3186 5.84637 16.5591 6.14735 16.7101 6.30273C17.0948 6.69872 17.0854 7.33192 16.6896 7.7168C16.2936 8.10164 15.6605 8.0931 15.2755 7.69727C15.0334 7.44816 14.7177 7.04642 14.4074 6.65137C14.0792 6.23361 13.7218 5.77489 13.3556 5.34277C13.235 5.20042 13.1157 5.06487 13.0001 4.9375V19.0605C13.1152 18.9336 13.2345 18.799 13.3546 18.6572C13.7208 18.2251 14.0783 17.7664 14.4064 17.3486C14.7167 16.9536 15.0334 16.5519 15.2755 16.3027C15.6605 15.9072 16.2937 15.8984 16.6896 16.2832C17.0851 16.6681 17.0937 17.3014 16.7091 17.6973C16.5581 17.8527 16.3176 18.1537 15.9796 18.584C15.6592 18.9919 15.2754 19.4836 14.88 19.9502C14.4885 20.4122 14.0561 20.8854 13.6281 21.25C13.4137 21.4326 13.1765 21.609 12.9259 21.7432C12.6831 21.8731 12.3599 21.9999 11.9923 22C11.625 22 11.3025 21.873 11.0597 21.7432C10.809 21.609 10.5711 21.4327 10.3566 21.25C9.92853 20.8854 9.49618 20.4122 9.10464 19.9502C8.70927 19.4836 8.32548 18.992 8.00503 18.584C7.66711 18.1538 7.42659 17.8528 7.27554 17.6973C6.89069 17.3013 6.89931 16.6682 7.29507 16.2832C7.69102 15.8986 8.32424 15.9071 8.70913 16.3027C8.95129 16.5519 9.268 16.9536 9.57827 17.3486C9.90639 17.7664 10.2639 18.2252 10.63 18.6572C10.7558 18.8056 10.8801 18.9461 11.0001 19.0781V4.92188C10.8802 5.05378 10.7566 5.19458 10.631 5.34277C10.2648 5.77489 9.90642 6.23358 9.57827 6.65137C9.26804 7.04634 8.95222 7.44812 8.71011 7.69727C8.32523 8.09312 7.69206 8.10148 7.29605 7.7168C6.90012 7.33186 6.89066 6.69874 7.27554 6.30273C7.42659 6.14728 7.66784 5.84655 8.00601 5.41602C8.32645 5.00805 8.70929 4.51638 9.10464 4.0498C9.49632 3.58759 9.92935 3.11471 10.3576 2.75C10.5721 2.56734 10.809 2.39102 11.0597 2.25684C11.3026 2.1269 11.6257 1.99999 11.9933 2L12.1291 2.00586Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slice 2 - ITV -->
+                <div class="pie-slice pie-slice--colour-2" data-option="2" style="--pie-share: 25">
+                  <div class="pie-slice__details">
+                    <div class="chip pie-slice__label">
+                      <span class="chip__swatch" aria-hidden="true"></span>
+                      <span class="pie-slice__name">ITV</span>
+                    </div>
+                  </div>
+                  <div class="pie-slice__bar">
+                    <span class="chip pie-slice__percentage">25%</span>
+                  </div>
+                  <div class="pie-slice__control-column"></div>
+                </div>
+
+                <!-- Divider 2 - between ITV and Channel 4 -->
+                <div class="pie-divider">
+                  <div class="pie-divider__controls">
+                    <button
+                      class="icon-btn icon-btn-lock pie-divider__lock"
+                      type="button"
+                      aria-pressed="false"
+                      aria-label="Lock the divider between ITV and Channel 4"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 12.5C13.1046 12.5 14 13.3954 14 14.5C14 15.2398 13.5971 15.8835 13 16.2295V17.5C13 18.0523 12.5523 18.5 12 18.5C11.4477 18.5 11 18.0523 11 17.5V16.2295C10.4029 15.8835 10 15.2398 10 14.5C10 13.3954 10.8954 12.5 12 12.5Z" fill="currentColor" />
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C15.0376 1 17.5 3.46244 17.5 6.5V8.2666C19.1979 8.75375 20.4824 10.231 20.7236 12.0215C20.8722 13.1252 21 14.295 21 15.5C21 16.705 20.8722 17.8748 20.7236 18.9785C20.4363 21.111 18.6691 22.799 16.4863 22.8994C15.054 22.9652 13.5996 23 12 23C10.4004 23 8.94601 22.9652 7.51367 22.8994C5.33093 22.799 3.56363 21.111 3.27637 18.9785C3.12775 17.8747 3 16.705 3 15.5C3 14.295 3.12775 13.1253 3.27637 12.0215C3.51756 10.231 4.80215 8.75375 6.5 8.2666V6.5C6.5 3.46244 8.96243 1.00001 12 1ZM12 10C10.4302 10 9.00634 10.0333 7.60547 10.0977C6.42135 10.1521 5.42141 11.0812 5.25879 12.2891C5.1139 13.3652 5 14.4299 5 15.5C5 16.5701 5.1139 17.6348 5.25879 18.7109C5.42141 19.9188 6.42135 20.8479 7.60547 20.9023C9.00636 20.9667 10.4302 21 12 21C13.5698 21 14.9937 20.9667 16.3945 20.9023C17.5787 20.8478 18.5786 19.9188 18.7412 18.7109C18.886 17.6348 19 16.5701 19 15.5C19 14.4299 18.886 13.3652 18.7412 12.2891C18.5786 11.0812 17.5787 10.1522 16.3945 10.0977C14.9937 10.0333 13.5698 10 12 10ZM12 3C10.067 3.00001 8.5 4.56701 8.5 6.5V8.05957C9.61794 8.01987 10.7658 8 12 8C13.2342 8 14.3821 8.01987 15.5 8.05957V6.5C15.5 4.567 13.933 3 12 3Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div
+                      class="icon-btn icon-btn-grab pie-divider__grab"
+                      role="slider"
+                      tabindex="0"
+                      aria-orientation="vertical"
+                      aria-label="Divider between ITV and Channel 4"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="50"
+                      aria-valuetext="ITV 25%, Channel 4 25%"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12.1291 2.00586C12.44 2.03207 12.7136 2.14322 12.9259 2.25684C13.1766 2.39103 13.4136 2.56738 13.6281 2.75C14.0562 3.1147 14.4894 3.58765 14.881 4.0498C15.2764 4.51642 15.6602 5.00805 15.9806 5.41602C16.3186 5.84637 16.5591 6.14735 16.7101 6.30273C17.0948 6.69872 17.0854 7.33192 16.6896 7.7168C16.2936 8.10164 15.6605 8.0931 15.2755 7.69727C15.0334 7.44816 14.7177 7.04642 14.4074 6.65137C14.0792 6.23361 13.7218 5.77489 13.3556 5.34277C13.235 5.20042 13.1157 5.06487 13.0001 4.9375V19.0605C13.1152 18.9336 13.2345 18.799 13.3546 18.6572C13.7208 18.2251 14.0783 17.7664 14.4064 17.3486C14.7167 16.9536 15.0334 16.5519 15.2755 16.3027C15.6605 15.9072 16.2937 15.8984 16.6896 16.2832C17.0851 16.6681 17.0937 17.3014 16.7091 17.6973C16.5581 17.8527 16.3176 18.1537 15.9796 18.584C15.6592 18.9919 15.2754 19.4836 14.88 19.9502C14.4885 20.4122 14.0561 20.8854 13.6281 21.25C13.4137 21.4326 13.1765 21.609 12.9259 21.7432C12.6831 21.8731 12.3599 21.9999 11.9923 22C11.625 22 11.3025 21.873 11.0597 21.7432C10.809 21.609 10.5711 21.4327 10.3566 21.25C9.92853 20.8854 9.49618 20.4122 9.10464 19.9502C8.70927 19.4836 8.32548 18.992 8.00503 18.584C7.66711 18.1538 7.42659 17.8528 7.27554 17.6973C6.89069 17.3013 6.89931 16.6682 7.29507 16.2832C7.69102 15.8986 8.32424 15.9071 8.70913 16.3027C8.95129 16.5519 9.268 16.9536 9.57827 17.3486C9.90639 17.7664 10.2639 18.2252 10.63 18.6572C10.7558 18.8056 10.8801 18.9461 11.0001 19.0781V4.92188C10.8802 5.05378 10.7566 5.19458 10.631 5.34277C10.2648 5.77489 9.90642 6.23358 9.57827 6.65137C9.26804 7.04634 8.95222 7.44812 8.71011 7.69727C8.32523 8.09312 7.69206 8.10148 7.29605 7.7168C6.90012 7.33186 6.89066 6.69874 7.27554 6.30273C7.42659 6.14728 7.66784 5.84655 8.00601 5.41602C8.32645 5.00805 8.70929 4.51638 9.10464 4.0498C9.49632 3.58759 9.92935 3.11471 10.3576 2.75C10.5721 2.56734 10.809 2.39102 11.0597 2.25684C11.3026 2.1269 11.6257 1.99999 11.9933 2L12.1291 2.00586Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slice 3 - Channel 4 -->
+                <div class="pie-slice pie-slice--colour-3" data-option="3" style="--pie-share: 25">
+                  <div class="pie-slice__details">
+                    <div class="chip pie-slice__label">
+                      <span class="chip__swatch" aria-hidden="true"></span>
+                      <span class="pie-slice__name">Channel 4</span>
+                    </div>
+                  </div>
+                  <div class="pie-slice__bar">
+                    <span class="chip pie-slice__percentage">25%</span>
+                  </div>
+                  <div class="pie-slice__control-column"></div>
+                </div>
+
+                <!-- Divider 3 - between Channel 4 and Netflix. LOCKED state for reference:
+                     .pie-divider--locked, .icon-btn-lock--locked + aria-pressed="true"
+                     on the lock, aria-disabled="true" on the grab handle -->
+                <div class="pie-divider pie-divider--locked">
+                  <div class="pie-divider__controls">
+                    <button
+                      class="icon-btn icon-btn-lock icon-btn-lock--locked pie-divider__lock"
+                      type="button"
+                      aria-pressed="true"
+                      aria-label="Lock the divider between Channel 4 and Netflix"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 12.5C13.1046 12.5 14 13.3954 14 14.5C14 15.2398 13.5971 15.8835 13 16.2295V17.5C13 18.0523 12.5523 18.5 12 18.5C11.4477 18.5 11 18.0523 11 17.5V16.2295C10.4029 15.8835 10 15.2398 10 14.5C10 13.3954 10.8954 12.5 12 12.5Z" fill="currentColor" />
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C15.0376 1 17.5 3.46244 17.5 6.5V8.2666C19.1979 8.75375 20.4824 10.231 20.7236 12.0215C20.8722 13.1252 21 14.295 21 15.5C21 16.705 20.8722 17.8748 20.7236 18.9785C20.4363 21.111 18.6691 22.799 16.4863 22.8994C15.054 22.9652 13.5996 23 12 23C10.4004 23 8.94601 22.9652 7.51367 22.8994C5.33093 22.799 3.56363 21.111 3.27637 18.9785C3.12775 17.8747 3 16.705 3 15.5C3 14.295 3.12775 13.1253 3.27637 12.0215C3.51756 10.231 4.80215 8.75375 6.5 8.2666V6.5C6.5 3.46244 8.96243 1.00001 12 1ZM12 10C10.4302 10 9.00634 10.0333 7.60547 10.0977C6.42135 10.1521 5.42141 11.0812 5.25879 12.2891C5.1139 13.3652 5 14.4299 5 15.5C5 16.5701 5.1139 17.6348 5.25879 18.7109C5.42141 19.9188 6.42135 20.8479 7.60547 20.9023C9.00636 20.9667 10.4302 21 12 21C13.5698 21 14.9937 20.9667 16.3945 20.9023C17.5787 20.8478 18.5786 19.9188 18.7412 18.7109C18.886 17.6348 19 16.5701 19 15.5C19 14.4299 18.886 13.3652 18.7412 12.2891C18.5786 11.0812 17.5787 10.1522 16.3945 10.0977C14.9937 10.0333 13.5698 10 12 10ZM12 3C10.067 3.00001 8.5 4.56701 8.5 6.5V8.05957C9.61794 8.01987 10.7658 8 12 8C13.2342 8 14.3821 8.01987 15.5 8.05957V6.5C15.5 4.567 13.933 3 12 3Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </button>
+                    <div
+                      class="icon-btn icon-btn-grab pie-divider__grab"
+                      role="slider"
+                      tabindex="0"
+                      aria-orientation="vertical"
+                      aria-disabled="true"
+                      aria-label="Divider between Channel 4 and Netflix"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                      aria-valuenow="75"
+                      aria-valuetext="Channel 4 25%, Netflix 25%"
+                    >
+                      <span class="icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12.1291 2.00586C12.44 2.03207 12.7136 2.14322 12.9259 2.25684C13.1766 2.39103 13.4136 2.56738 13.6281 2.75C14.0562 3.1147 14.4894 3.58765 14.881 4.0498C15.2764 4.51642 15.6602 5.00805 15.9806 5.41602C16.3186 5.84637 16.5591 6.14735 16.7101 6.30273C17.0948 6.69872 17.0854 7.33192 16.6896 7.7168C16.2936 8.10164 15.6605 8.0931 15.2755 7.69727C15.0334 7.44816 14.7177 7.04642 14.4074 6.65137C14.0792 6.23361 13.7218 5.77489 13.3556 5.34277C13.235 5.20042 13.1157 5.06487 13.0001 4.9375V19.0605C13.1152 18.9336 13.2345 18.799 13.3546 18.6572C13.7208 18.2251 14.0783 17.7664 14.4064 17.3486C14.7167 16.9536 15.0334 16.5519 15.2755 16.3027C15.6605 15.9072 16.2937 15.8984 16.6896 16.2832C17.0851 16.6681 17.0937 17.3014 16.7091 17.6973C16.5581 17.8527 16.3176 18.1537 15.9796 18.584C15.6592 18.9919 15.2754 19.4836 14.88 19.9502C14.4885 20.4122 14.0561 20.8854 13.6281 21.25C13.4137 21.4326 13.1765 21.609 12.9259 21.7432C12.6831 21.8731 12.3599 21.9999 11.9923 22C11.625 22 11.3025 21.873 11.0597 21.7432C10.809 21.609 10.5711 21.4327 10.3566 21.25C9.92853 20.8854 9.49618 20.4122 9.10464 19.9502C8.70927 19.4836 8.32548 18.992 8.00503 18.584C7.66711 18.1538 7.42659 17.8528 7.27554 17.6973C6.89069 17.3013 6.89931 16.6682 7.29507 16.2832C7.69102 15.8986 8.32424 15.9071 8.70913 16.3027C8.95129 16.5519 9.268 16.9536 9.57827 17.3486C9.90639 17.7664 10.2639 18.2252 10.63 18.6572C10.7558 18.8056 10.8801 18.9461 11.0001 19.0781V4.92188C10.8802 5.05378 10.7566 5.19458 10.631 5.34277C10.2648 5.77489 9.90642 6.23358 9.57827 6.65137C9.26804 7.04634 8.95222 7.44812 8.71011 7.69727C8.32523 8.09312 7.69206 8.10148 7.29605 7.7168C6.90012 7.33186 6.89066 6.69874 7.27554 6.30273C7.42659 6.14728 7.66784 5.84655 8.00601 5.41602C8.32645 5.00805 8.70929 4.51638 9.10464 4.0498C9.49632 3.58759 9.92935 3.11471 10.3576 2.75C10.5721 2.56734 10.809 2.39102 11.0597 2.25684C11.3026 2.1269 11.6257 1.99999 11.9933 2L12.1291 2.00586Z" fill="currentColor" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Slice 4 - Netflix -->
+                <div class="pie-slice pie-slice--colour-4" data-option="4" style="--pie-share: 25">
+                  <div class="pie-slice__details">
+                    <div class="chip pie-slice__label">
+                      <span class="chip__swatch" aria-hidden="true"></span>
+                      <span class="pie-slice__name">Netflix</span>
+                    </div>
+                  </div>
+                  <div class="pie-slice__bar">
+                    <span class="chip pie-slice__percentage">25%</span>
+                  </div>
+                  <div class="pie-slice__control-column"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- END: Pie - four options, divider 3 locked -->
+        </div>
+
+      </div>
+      <!-- SECTION END: Pie -->
+
+      <!-- ============================================================
+           SECTION: Bubble
+           Multi-select question type. Answer words float up a light blue
+           arena from bottom to top, each rising once, and the respondent taps
+           the ones they want. A chosen word is hidden as soon as it is tapped.
+
+             .answer-arena-section / .answer-arena--brand  - shared arena with
+                                                             the light blue
+                                                             surface (styles.css)
+             └── .bubble-field                              - fills the arena; the
+                   │                                          layer bubbles are
+                   │                                          positioned in
+                   └── .bubble-btn (x n)                    - one word, role="checkbox",
+                                                              placed by --bubble-x /
+                                                              --bubble-y (0-100)
+
+           Each bubble carries data-option (1-n, in arrival order). The chosen
+           set is the value logged to the back end.
+
+           Static snapshot of the bubbles part-way up. The host app moves each
+           bubble once from below the bottom edge to above the top, and on tap
+           adds .bubble-btn--selected + .bubble-btn--popped and sets
+           aria-checked="true". "Innovative" shows --selected on its own so the
+           hit look stays visible.
+
+           Requires styles/bubble-styles.css.
+           ============================================================ -->
+      <div class="container u-mb-lg">
+
+        <div class="u-mb-rg">
+          <h2 class="txt-secondary">Bubble</h2>
+          <p class="txt-secondary">
+            Words float up the arena and the respondent taps the ones that apply. Hover a bubble
+            to see the hover state and press one to see the hit look; "Innovative" shows the
+            selected state.
+          </p>
+          <p class="txt-secondary">
+            In situ:
+            <a class="doc-link" href="bubble.html">bubble.html</a> ·
+            <a class="doc-link" href="bubble-demo.html">bubble-demo.html</a> (rise and selection)
+          </p>
+        </div>
+
+        <div class="border-wrapper u-p-sm u-mb-rg">
+          <!-- START: Bubble - brand arena, static snapshot
+               Fixed height here is reference-page only; in the app .answer-arena-section
+               flexes to fill the space left below the question. -->
+          <div class="answer-arena-section" style="height: 420px; padding: 0;">
+            <div class="answer-arena answer-arena--brand">
+              <div class="bubble-field" role="group" aria-label="Which of these words describe the brand?">
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="1"
+                  style="--bubble-x: 33.8; --bubble-y: -2.3">Honest</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="2"
+                  style="--bubble-x: 82.2; --bubble-y: 7.1">Modern</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="3"
+                  style="--bubble-x: 14.5; --bubble-y: 14.4">Friendly</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="4"
+                  style="--bubble-x: 93.3; --bubble-y: 18.1">Bold</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="5"
+                  style="--bubble-x: 57.8; --bubble-y: 18.9">Reliable</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="6"
+                  style="--bubble-x: 84.3; --bubble-y: 38.8">Playful</button>
+                <!-- Selected state: --selected + aria-checked="true" -->
+                <button class="bubble-btn bubble-btn--selected" type="button" role="checkbox"
+                  aria-checked="true" data-option="7"
+                  style="--bubble-x: 65.5; --bubble-y: 42.5">Innovative</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="8"
+                  style="--bubble-x: 20.9; --bubble-y: 43.3">Caring</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="9"
+                  style="--bubble-x: 52.6; --bubble-y: 59.0">Expensive</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="10"
+                  style="--bubble-x: 8.1; --bubble-y: 68.3">Trustworthy</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="11"
+                  style="--bubble-x: 90.8; --bubble-y: 72.7">Premium</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="12"
+                  style="--bubble-x: 21.7; --bubble-y: 88.5">Boring</button>
+                <button class="bubble-btn" type="button" role="checkbox"
+                  aria-checked="false" data-option="13"
+                  style="--bubble-x: 51.4; --bubble-y: 93.3">Old-fashioned</button>
+              </div>
+            </div>
+          </div>
+          <!-- END: Bubble - brand arena, static snapshot -->
+        </div>
+
+      </div>
+      <!-- SECTION END: Bubble -->
 
       <!-- ============================================================
            SECTION: AI Chat

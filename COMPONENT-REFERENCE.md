@@ -1249,15 +1249,18 @@ A large decorative swoosh behind every page, from the home page Figma frame
 
 ## Home Panels
 
-The home page's "pages" - Start (welcome splash), Cookies and Honesty Box, one per
-switch nav tab, plus the first question - stacked in the same place inside `<main>`.
+The home page's "pages" - Home (welcome splash), Cookies, About and Honesty Box, one
+per switch nav tab, plus the first question - stacked in the same place inside `<main>`.
 Everything happens in `home.html`; nothing navigates. Defined in `styles.css`.
+
+The switch nav is the icon-only variant (`.switch-nav--icon`, `.switch-btn--icon`), so
+each tab is named by its `aria-label`.
 
 ```html
 <main id="main" class="site-main" role="main">
   <div class="home-panels">
-    <section class="page splash-screen home-panel home-panel--active" id="home-panel-start"
-      role="tabpanel" aria-labelledby="home-tab-start">…</section>
+    <section class="page splash-screen home-panel home-panel--active" id="home-panel-home"
+      role="tabpanel" aria-labelledby="home-tab-home">…</section>
     <section class="page home-panel" id="home-panel-cookies"
       role="tabpanel" aria-labelledby="home-tab-cookies">
       <div class="content-wrapper">
@@ -1273,8 +1276,8 @@ Everything happens in `home.html`; nothing navigates. Defined in `styles.css`.
 </main>
 
 <!-- In the bottom nav: each tab names its panel -->
-<button class="switch-btn switch-btn--active" type="button" role="tab"
-  aria-selected="true" id="home-tab-start" aria-controls="home-panel-start">…</button>
+<button class="switch-btn switch-btn--icon switch-btn--active" type="button" role="tab"
+  aria-selected="true" id="home-tab-home" aria-controls="home-panel-home" aria-label="Home">…</button>
 ```
 
 - `.home-panels` - fills `<main>` and positions the panels. Timing comes from the
@@ -1288,7 +1291,7 @@ Everything happens in `home.html`; nothing navigates. Defined in `styles.css`.
 out and moves down, then the new one fades in and rises up, delayed by the out duration
 so they never overlap. With reduced motion it fades only. `scripts/home.js` moves
 `.home-panel--active`, `.switch-btn--active` and `aria-selected` when a tab is clicked.
-The welcome Lotties play once on first load, not on returning to Start.
+The welcome Lotties play once on first load, not on returning to Home.
 
 ---
 

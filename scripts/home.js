@@ -81,7 +81,7 @@ document
   .querySelector(".loader-overlay")
   .addEventListener("click", dismissLoader);
 
-// Home panels - switch nav (Start / Cookies / Honesty Box)
+// Home panels - switch nav (Home / Cookies / About / Honesty Box)
 // Choosing a tab moves .switch-btn--active and aria-selected to it, and
 // .home-panel--active to the panel named by its aria-controls. The fade
 // out / fade in is all CSS (.home-panel in styles.css); this only moves
