@@ -285,6 +285,21 @@ template {
   --size-80: 5rem;
   --size-96: 6rem;
 
+  /* --- Control heights ---
+     The rendered height of each .btn size, so a text input can match the
+     button beside it exactly: .text-input--sm with .btn-sm, .text-input
+     with .btn, .text-input--lg with .btn-lg. The buttons set no height of
+     their own - they are as tall as their text plus padding - so each
+     value repeats that sum:
+       button font size × 1.15 (the line-height normalize.css gives
+       <button>) + 8px padding top and bottom.
+     The font sizes are fluid, so these follow them. If .btn's font size,
+     line-height or padding changes, change the matching value here. */
+
+  --control-height-sm: calc(var(--p-size-small) * 1.15 + var(--size-16)); /* .btn-sm: 30px → 32px */
+  --control-height-md: calc(var(--p-size-regular) * 1.15 + var(--size-16)); /* .btn: 32px → 34px */
+  --control-height-lg: calc(var(--p-size-large) * 1.15 + var(--size-16)); /* .btn-lg: 34px → 37px */
+
   /* --- Radius --- */
 
   --radius-xs: var(--size-4);
@@ -1388,6 +1403,21 @@ section {
   opacity: 1;
 }
 
+/* Below variant - tooltip under the button, caret pointing up. For a button
+   too close to the top of a clipping container for the default (above) to
+   show, e.g. the Don't Know button in the Dropper / Dragger header strip */
+.tooltip--below {
+  bottom: auto;
+  top: calc(100% + 4px);
+  transform: translateY(25%);
+}
+.tooltip--below::after {
+  top: auto;
+  bottom: calc(100% - 1px);
+  border-top: none;
+  border-bottom: 6px solid var(--surface-primary-inverted);
+}
+
 /* ----- Bespoke classes ------ */
 
 /* Splash Screen */
@@ -1807,6 +1837,64 @@ body::before {
   100%   { stroke-dasharray: 0 100; stroke-dashoffset: -100; visibility: hidden; }
 }
 
+/* =====================================================
+   Timer Countdown
+   The Timer Circle with the time left written beside it
+   ("Time Remaining: 00:60"). Sized to its content.
+
+   .timer-countdown          - grey box with border, 12px corners
+   .timer-countdown__text    - label and time in a row, 4px apart
+   .timer-countdown__label   - "Time Remaining:"
+   .timer-countdown__time    - the time left, a <time> element
+   .timer-countdown--brand   - light blue box, blue border
+
+   The circle inside is a normal .timer-circle (static or --running)
+   with no role of its own: the outer box is the role="timer".
+   The host app updates the time text and its datetime attribute.
+   ===================================================== */
+
+.timer-countdown {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8);
+  width: fit-content;
+  padding: var(--size-8) var(--size-16) var(--size-8) var(--size-12);
+  background-color: var(--surface-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-m);
+}
+
+/* Figma "border-primary-brand" (--blu-20), not yet a semantic token */
+.timer-countdown--brand {
+  background-color: var(--surface-brand-muted);
+  border-color: var(--blu-20);
+}
+
+/* 14px Inter Medium (Figma "Text/Label"), trimmed to the capital
+   height like the progress bar % label */
+.timer-countdown__text {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4);
+  font-size: var(--p-size-small);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.timer-countdown__label,
+.timer-countdown__time {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+/* Equal-width figures so the box doesn't change width as the time ticks */
+.timer-countdown__time {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Loader overlay */
 
 .loader-overlay {
@@ -1980,7 +2068,7 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.125rem; /* 18px emoji at every size - only the button around it changes */
+  font-size: 1.25rem; /* 20px emoji at XS - the size variants below enlarge it */
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease;
   flex-shrink: 0;
@@ -2003,10 +2091,17 @@ body::before {
   border-color: var(--surface-brand-strong);
 }
 
-/* Size variants - applied alongside .dont-know-btn on the button element */
-.dont-know-btn-wrapper .dont-know-btn--sm { width: var(--size-36); height: var(--size-36); }
-.dont-know-btn-wrapper .dont-know-btn--rg { width: var(--size-40); height: var(--size-40); }
-.dont-know-btn-wrapper .dont-know-btn--lg { width: var(--size-48); height: var(--size-48); }
+/* No "Don't know" tooltip while the confirmation menu is open - the menu
+   sits in the same place above the button */
+.dont-know-btn-wrapper .dont-know-btn--active .tooltip {
+  visibility: hidden;
+}
+
+/* Size variants - applied alongside .dont-know-btn on the button element.
+   Each sets the button size and the emoji size inside it */
+.dont-know-btn-wrapper .dont-know-btn--sm { width: var(--size-36); height: var(--size-36); font-size: 1.5rem; /* 24px emoji */ }
+.dont-know-btn-wrapper .dont-know-btn--rg { width: var(--size-40); height: var(--size-40); font-size: 1.75rem; /* 28px emoji */ }
+.dont-know-btn-wrapper .dont-know-btn--lg { width: var(--size-48); height: var(--size-48); font-size: 2rem; /* 32px emoji */ }
 
 /* ---- Confirmation menu ---- */
 

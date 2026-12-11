@@ -31,6 +31,7 @@ This is a **front-end component reference library** for the Honesty Box survey p
 | -------------------------------------- | ------------------------------------------------------------------ |
 | `index.html`                           | Design system overview - typography, logos, colours, base elements |
 | `inputs.html`                          | Input components - form fields, selects, checkboxes, radios, etc.  |
+| `inputs-type-styles.html`              | Copy of inputs.html trialling the updated Figma text styles        |
 | `grids-basic.html`                     | Grid/layout component reference (single-select)                    |
 | `grids-basic-multiselect.html`         | Grid/layout component reference (multi-select)                     |
 | `grids-image.html`                     | Image grid component reference                                     |
@@ -80,6 +81,7 @@ This is a **front-end component reference library** for the Honesty Box survey p
 | `styles/pie-styles.css`                | Styles for the Pie slices and dividers                             |
 | `styles/bubble-styles.css`             | Styles for the Bubble field and bubble buttons                     |
 | `styles/switch-nav-styles.css`         | Styles for the Switch Nav track and switch buttons                 |
+| `styles/type-styles.css`               | Trial text styles (Question Text Lg / Md, Label, Text Rg)          |
 | `styles/hb-styles-audited.css`         | Developers' stylesheet, annotated against ours (not linked by pages) |
 | `scripts/grids-scripts.js`             | Scripts for grid demos                                             |
 | `scripts/grids-multiselect-scripts.js` | Scripts for multiselect grid demos                                 |

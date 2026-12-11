@@ -89,10 +89,12 @@
    .bingo-card__img, just with the card's own padding changing too, since
    nothing here is stretched to a fixed cell size the way Bingo's card is.
 
-   Same press/hover treatment as .bingo-card, so a card reads identically
-   whichever question type it appears in:
+   Same resting look and press/hover treatment as .bingo-card, so a card
+   reads identically whichever question type it appears in:
+     at rest              - 2px brand border, muted blue fill
      :hover / --pressed   - shadow deepens, 10% → 20%
-     :active / --pressed  - grabbed: grey, scale 0.95, rotate 6°
+     :active / --pressed  - grabbed: vivid blue, scale 0.95, rotate 6°,
+                            label turns white
    ===================================================== */
 
 .dropper-card {
@@ -101,8 +103,9 @@
   justify-content: center;
   max-width: 100%;
   padding: var(--size-8) var(--size-16);
-  background-color: var(--surface-primary);
-  border: 1px solid var(--border-primary);
+  /* Resting look - brand border and muted blue fill, as .bingo-card */
+  background-color: var(--surface-brand-muted);
+  border: 2px solid var(--border-highlighted-brand);
   border-radius: var(--radius-s);
   filter: drop-shadow(var(--shadow-card));
   cursor: grab;
@@ -117,11 +120,19 @@
   filter: drop-shadow(var(--shadow-card-lifted));
 }
 
+/* Pressed - vivid brand blue to match the border, as .bingo-card */
 .dropper-card:active,
 .dropper-card--pressed {
-  background-color: var(--surface-secondary);
+  background-color: var(--surface-brand-strong);
   transform: scale(0.95) rotate(6deg);
   cursor: grabbing;
+}
+
+/* Pressed, text card - the label turns white so it stays legible on the
+   vivid blue surface */
+.dropper-card:active .dropper-card__label,
+.dropper-card--pressed .dropper-card__label {
+  color: var(--text-primary-inverted);
 }
 
 /* Image variant - tight, even inset around the picture rather than the

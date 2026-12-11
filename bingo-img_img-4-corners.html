@@ -71,7 +71,7 @@
 
            This is a static reference. No JavaScript: the drag itself is for the
            host app to implement. The states it needs to apply are:
-             .bingo-card--pressed         - card grabbed (grey, scale 0.95, 6° tilt)
+             .bingo-card--pressed         - card grabbed (vivid blue, scale 0.95, 6° tilt)
                                             (hover is CSS-only: shadow 10% → 20%)
              .bingo-target--drop-active   - card dragged over this zone
              .bingo-target--filled        - card placed, answer recorded
@@ -110,12 +110,14 @@
             <!-- START: Don't Know Button - Idle (XS, 32px) -->
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn"
+                class="dont-know-btn has-tooltip"
                 type="button"
                 aria-pressed="false"
                 aria-label="Don't know"
+                aria-describedby="tip-dk-1"
               >
                 🤷
+                <span class="tooltip" role="tooltip" id="tip-dk-1">Don't know</span>
               </button>
             </div>
             <!-- END: Don't Know Button -->
@@ -192,7 +194,7 @@
                    data-cell: it is not an answer, and the zones run 1–4. -->
               <div class="bingo-board__cell bingo-board__cell--card">
                 <!-- START: Bingo Card - Image variant / Idle
-                     Click and hold to see the grabbed state (grey surface,
+                     Click and hold to see the grabbed state (vivid blue surface,
                      shrinks 5%, tilts 6°, grabbing cursor); releasing eases it
                      back to flat. Add .bingo-card--pressed to hold that state
                      for review.

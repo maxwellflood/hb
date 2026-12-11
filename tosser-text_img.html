@@ -108,12 +108,14 @@
             <!-- START: Don't Know Button - Idle (XS, 32px) -->
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn"
+                class="dont-know-btn has-tooltip"
                 type="button"
                 aria-pressed="false"
                 aria-label="Don't know"
+                aria-describedby="tip-dk-1"
               >
                 🤷
+                <span class="tooltip" role="tooltip" id="tip-dk-1">Don't know</span>
               </button>
             </div>
             <!-- END: Don't Know Button -->
@@ -121,7 +123,7 @@
 
           <!-- START: Tinderland Card - Text / Idle
                Absolutely centred in the swipe arena.
-               Click and hold to see the pressed state (cursor: grabbing, grey background).
+               Click and hold to see the pressed state (cursor: grabbing, vivid blue background, shrinks 5%, tilts 6°).
                Add .tinderland-card--swipe-l or .tinderland-card--swipe-r to preview swipe states.
           -->
           <div

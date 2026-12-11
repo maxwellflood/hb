@@ -18,6 +18,9 @@
     <link rel="stylesheet" href="styles/switch-nav-styles.css" />
     <link rel="stylesheet" href="styles/pie-styles.css" />
     <link rel="stylesheet" href="styles/bubble-styles.css" />
+    <!-- Proposed text styles (Figma "Text Style Updates"). Classes only, so
+         nothing changes until an element takes one -->
+    <link rel="stylesheet" href="styles/type-styles.css" />
     <link rel="shortcut icon" href="favicon_blue.png" type="image/x-icon" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
@@ -40,7 +43,7 @@
           </p>
         </div>
 
-        <div class="flex-v-wrapper border-wrapper u-p-sm">
+        <div class="flex-v-wrapper border-wrapper u-p-sm u-mb-rg">
           <h1 class="txt-secondary">Heading 1</h1>
           <h2 class="txt-secondary">Heading 2</h2>
           <h3 class="txt-secondary">Heading 3</h3>
@@ -56,6 +59,29 @@
           <!-- Aside labels - small italic notes between parts of a question -->
           <p class="label-aside">Aside label - .label-aside</p>
           <p class="label-aside-instruction">Aside instruction label - .label-aside-instruction</p>
+        </div>
+
+        <!-- Proposed update - text styles from the Figma "Text Style Updates"
+             frame (styles/type-styles.css). Not yet applied to any component;
+             trialled in situ on inputs-type-styles.html. Each class sits
+             alongside the component class it would replace the type of,
+             e.g. class="question type-question-lg". -->
+        <div class="u-mb-rg">
+          <h5 class="txt-secondary">Proposed update - Text Styles</h5>
+          <p class="label-aside-instruction">
+            Proposed update, not yet adopted. Trialled in situ on
+            <a class="doc-link" href="inputs-type-styles.html">inputs-type-styles.html</a>.
+          </p>
+        </div>
+        <div class="flex-v-wrapper border-wrapper u-p-sm">
+          <!-- Question Text Lg - the question itself. Replaces .question -->
+          <p class="type-question-lg">Question Text Lg - .type-question-lg</p>
+          <!-- Question Text Md - an aspect or subject. Replaces .form-label -->
+          <p class="type-question-md">Question Text Md - .type-question-md</p>
+          <!-- Text/Label - a subject under an aspect. Replaces .form-label--sub -->
+          <p class="type-label">Text/Label - .type-label</p>
+          <!-- Text/Rg - body copy -->
+          <p class="type-text-rg">Text/Rg - .type-text-rg</p>
         </div>
       </div>
 
@@ -1341,7 +1367,7 @@
           <!-- XS - 32px, base size, no modifier needed -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-1">🤷 <span class="tooltip" role="tooltip" id="tip-dk-1">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">XS</p>
           </div>
@@ -1349,7 +1375,7 @@
           <!-- SM - 36px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--sm" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--sm has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-2">🤷 <span class="tooltip" role="tooltip" id="tip-dk-2">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">SM</p>
           </div>
@@ -1357,7 +1383,7 @@
           <!-- RG - 40px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--rg" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--rg has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-3">🤷 <span class="tooltip" role="tooltip" id="tip-dk-3">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">RG</p>
           </div>
@@ -1365,7 +1391,7 @@
           <!-- LG - 48px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--lg" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--lg has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-4">🤷 <span class="tooltip" role="tooltip" id="tip-dk-4">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">LG</p>
           </div>
@@ -1384,11 +1410,12 @@
                Default resting state. Grey surface, grey border. Blue border on hover (CSS :hover). -->
           <div class="dont-know-btn-wrapper">
             <button
-              class="dont-know-btn"
+              class="dont-know-btn has-tooltip"
               type="button"
               aria-pressed="false"
               aria-label="Don't know"
-            >🤷</button>
+              aria-describedby="tip-dk-5"
+            >🤷 <span class="tooltip" role="tooltip" id="tip-dk-5">Don't know</span></button>
           </div>
           <!-- END: Don't Know Button - Idle -->
 
@@ -1408,11 +1435,12 @@
                  Menu button hover/hit states are CSS :hover and :active only - not shown statically. -->
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-pressed="true"
                 aria-label="Don't know"
-              >🤷</button>
+                aria-describedby="tip-dk-6"
+              >🤷 <span class="tooltip" role="tooltip" id="tip-dk-6">Don't know</span></button>
 
               <!-- Confirmation menu - shown when aria-pressed="true" -->
               <div class="dont-know-menu" role="dialog" aria-label="Confirm selection">
@@ -1450,11 +1478,12 @@
           <div style="padding-bottom: 64px;">
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-pressed="true"
                 aria-label="Don't know"
-              >🤷</button>
+                aria-describedby="tip-dk-7"
+              >🤷 <span class="tooltip" role="tooltip" id="tip-dk-7">Don't know</span></button>
 
               <div class="dont-know-menu dont-know-menu--below" role="dialog" aria-label="Confirm selection">
                 <div class="dont-know-menu-caret dont-know-menu-caret--below" aria-hidden="true"></div>
@@ -1487,11 +1516,12 @@
           <div style="padding-left: 360px;">
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-pressed="true"
                 aria-label="Don't know"
-              >🤷</button>
+                aria-describedby="tip-dk-8"
+              >🤷 <span class="tooltip" role="tooltip" id="tip-dk-8">Don't know</span></button>
 
               <div class="dont-know-menu dont-know-menu--left" role="dialog" aria-label="Confirm selection">
                 <div class="dont-know-menu-frame">
@@ -1524,11 +1554,12 @@
           <div style="padding-right: 360px;">
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-pressed="true"
                 aria-label="Don't know"
-              >🤷</button>
+                aria-describedby="tip-dk-9"
+              >🤷 <span class="tooltip" role="tooltip" id="tip-dk-9">Don't know</span></button>
 
               <div class="dont-know-menu dont-know-menu--right" role="dialog" aria-label="Confirm selection">
                 <div class="dont-know-menu-caret dont-know-menu-caret--right" aria-hidden="true"></div>
@@ -1847,6 +1878,7 @@
            .timer__fill      - blue fill; width = time remaining
            .timer--running   - CSS countdown, length set by --timer-duration
            .timer-circle     - compact circular version (see sub-section below)
+           .timer-countdown  - timer circle with the time left as text (see sub-section below)
            ============================================================ -->
       <div class="container u-mb-lg">
 
@@ -2035,6 +2067,61 @@
 
         </div>
 
+        <!-- ---------- Timer Countdown ----------
+             The Timer Circle with the time left written beside it.
+             The outer box is the role="timer"; the circle inside has no role.
+
+             .timer-countdown          - grey box with border (role="timer")
+             .timer-countdown__text    - label and time in a row
+             .timer-countdown__label   - "Time Remaining:"
+             .timer-countdown__time    - time left, a <time> with a datetime duration
+             .timer-countdown--brand   - light blue box, blue border -->
+        <div class="u-mb-rg">
+          <h5 class="txt-secondary">Countdown, time remaining shown - <code>.timer-countdown</code></h5>
+        </div>
+        <div class="flex-v-wrapper border-wrapper u-p-sm u-mb-rg">
+
+          <!-- START: Timer Countdown - Default -->
+          <div class="timer-countdown" role="timer" aria-label="Time remaining">
+            <div class="timer-circle" style="--timer-remaining: 75;">
+              <span class="timer-circle__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M7.99984 2.33334C9.50841 2.33334 10.8931 2.86164 11.981 3.74219L12.5285 3.19532C12.7888 2.93497 13.2108 2.93497 13.4712 3.19532C13.7315 3.45566 13.7315 3.87767 13.4712 4.13802L12.9237 4.6849C13.8046 5.77285 14.3332 7.15776 14.3332 8.66667C14.3332 12.1645 11.4976 15 7.99984 15C4.50203 15 1.6665 12.1645 1.6665 8.66667C1.6665 5.16887 4.50203 2.33334 7.99984 2.33334ZM7.99984 3.66667C5.23841 3.66667 2.99984 5.90525 2.99984 8.66667C2.99984 11.4281 5.23841 13.6667 7.99984 13.6667C10.7612 13.6667 12.9998 11.4281 12.9998 8.66667C12.9998 5.90525 10.7612 3.66667 7.99984 3.66667ZM9.86182 5.86198C10.1222 5.60163 10.5442 5.60163 10.8045 5.86198C11.0649 6.12233 11.0649 6.54434 10.8045 6.80469L8.47119 9.13802C8.21084 9.39837 7.78883 9.39837 7.52848 9.13802C7.26813 8.87767 7.26813 8.45566 7.52848 8.19532L9.86182 5.86198ZM9.6665 0.333336C10.0347 0.333336 10.3332 0.631813 10.3332 1C10.3332 1.36819 10.0347 1.66667 9.6665 1.66667H6.33317C5.96498 1.66667 5.6665 1.36819 5.6665 1C5.6665 0.631813 5.96498 0.333336 6.33317 0.333336H9.6665Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <svg class="timer-circle__ring" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                <circle class="timer-circle__fill" cx="17" cy="17" r="16" pathLength="100" />
+              </svg>
+            </div>
+            <p class="timer-countdown__text">
+              <span class="timer-countdown__label">Time Remaining:</span>
+              <time class="timer-countdown__time" datetime="PT60S">00:60</time>
+            </p>
+          </div>
+          <!-- END: Timer Countdown - Default -->
+
+          <!-- START: Timer Countdown - Brand
+               .timer-countdown--brand: light blue surface and border -->
+          <div class="timer-countdown timer-countdown--brand" role="timer" aria-label="Time remaining">
+            <div class="timer-circle" style="--timer-remaining: 75;">
+              <span class="timer-circle__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M7.99984 2.33334C9.50841 2.33334 10.8931 2.86164 11.981 3.74219L12.5285 3.19532C12.7888 2.93497 13.2108 2.93497 13.4712 3.19532C13.7315 3.45566 13.7315 3.87767 13.4712 4.13802L12.9237 4.6849C13.8046 5.77285 14.3332 7.15776 14.3332 8.66667C14.3332 12.1645 11.4976 15 7.99984 15C4.50203 15 1.6665 12.1645 1.6665 8.66667C1.6665 5.16887 4.50203 2.33334 7.99984 2.33334ZM7.99984 3.66667C5.23841 3.66667 2.99984 5.90525 2.99984 8.66667C2.99984 11.4281 5.23841 13.6667 7.99984 13.6667C10.7612 13.6667 12.9998 11.4281 12.9998 8.66667C12.9998 5.90525 10.7612 3.66667 7.99984 3.66667ZM9.86182 5.86198C10.1222 5.60163 10.5442 5.60163 10.8045 5.86198C11.0649 6.12233 11.0649 6.54434 10.8045 6.80469L8.47119 9.13802C8.21084 9.39837 7.78883 9.39837 7.52848 9.13802C7.26813 8.87767 7.26813 8.45566 7.52848 8.19532L9.86182 5.86198ZM9.6665 0.333336C10.0347 0.333336 10.3332 0.631813 10.3332 1C10.3332 1.36819 10.0347 1.66667 9.6665 1.66667H6.33317C5.96498 1.66667 5.6665 1.36819 5.6665 1C5.6665 0.631813 5.96498 0.333336 6.33317 0.333336H9.6665Z" fill="currentColor"/>
+                </svg>
+              </span>
+              <svg class="timer-circle__ring" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+                <circle class="timer-circle__fill" cx="17" cy="17" r="16" pathLength="100" />
+              </svg>
+            </div>
+            <p class="timer-countdown__text">
+              <span class="timer-countdown__label">Time Remaining:</span>
+              <time class="timer-countdown__time" datetime="PT60S">00:60</time>
+            </p>
+          </div>
+          <!-- END: Timer Countdown - Brand -->
+
+        </div>
+
       </div>
       <!-- SECTION END: Timer -->
 
@@ -2063,6 +2150,43 @@
               id="ds-input-default"
               placeholder="Text"
             />
+          </div>
+        </div>
+
+        <!-- Input sizes - each paired with the Don't Know button and the
+             button of the same size to show the heights match (shared
+             --control-height-* tokens). The Don't Know button takes its size
+             from the input directly before it, so it has no size class -->
+        <div class="u-mb-rg">
+          <h5 class="txt-secondary">Sizes - input and button heights match</h5>
+        </div>
+        <div class="flex-v-wrapper border-wrapper u-p-sm u-mb-rg">
+          <!-- Small: .text-input--sm + .dont-know-btn + .btn-sm -->
+          <div class="form-field">
+            <label class="form-label" for="ds-input-size-sm">Small</label>
+            <div class="input-row">
+              <input class="text-input text-input--sm" type="text" id="ds-input-size-sm" placeholder="Text" />
+              <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-22">🤷 <span class="tooltip" role="tooltip" id="tip-dk-22">Don't know</span></button>
+              <button class="btn btn-primary-brand btn-sm" type="button">Button</button>
+            </div>
+          </div>
+          <!-- Medium (default): .text-input + .dont-know-btn + .btn -->
+          <div class="form-field">
+            <label class="form-label" for="ds-input-size-md">Medium (default)</label>
+            <div class="input-row">
+              <input class="text-input" type="text" id="ds-input-size-md" placeholder="Text" />
+              <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-23">🤷 <span class="tooltip" role="tooltip" id="tip-dk-23">Don't know</span></button>
+              <button class="btn btn-primary-brand" type="button">Button</button>
+            </div>
+          </div>
+          <!-- Large: .text-input--lg + .dont-know-btn + .btn-lg -->
+          <div class="form-field">
+            <label class="form-label" for="ds-input-size-lg">Large</label>
+            <div class="input-row">
+              <input class="text-input text-input--lg" type="text" id="ds-input-size-lg" placeholder="Text" />
+              <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-24">🤷 <span class="tooltip" role="tooltip" id="tip-dk-24">Don't know</span></button>
+              <button class="btn btn-primary-brand btn-lg" type="button">Button</button>
+            </div>
           </div>
         </div>
 
@@ -2133,11 +2257,13 @@
                 placeholder="Text"
               />
               <button
-                class="dont-know-btn"
+                class="dont-know-btn has-tooltip"
                 type="button"
                 aria-label="Don't know"
+                aria-describedby="tip-dk-10"
               >
                 🤷‍♂️
+                <span class="tooltip" role="tooltip" id="tip-dk-10">Don't know</span>
               </button>
             </div>
             <div class="input-message">
@@ -2177,11 +2303,13 @@
                 disabled
               />
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-label="Don't know"
+                aria-describedby="tip-dk-11"
               >
                 🤷‍♂️
+                <span class="tooltip" role="tooltip" id="tip-dk-11">Don't know</span>
               </button>
             </div>
           </div>
@@ -2235,11 +2363,13 @@
                   placeholder="The Glastonbury line-up was..."
                 />
                 <button
-                  class="dont-know-btn"
+                  class="dont-know-btn has-tooltip"
                   type="button"
                   aria-label="Don't know"
+                  aria-describedby="tip-dk-12"
                 >
                   🤷‍♂️
+                  <span class="tooltip" role="tooltip" id="tip-dk-12">Don't know</span>
                 </button>
               </div>
               <div class="input-message">
@@ -2273,11 +2403,13 @@
                   placeholder="The Latitude line-up was..."
                 />
                 <button
-                  class="dont-know-btn"
+                  class="dont-know-btn has-tooltip"
                   type="button"
                   aria-label="Don't know"
+                  aria-describedby="tip-dk-13"
                 >
                   🤷‍♂️
+                  <span class="tooltip" role="tooltip" id="tip-dk-13">Don't know</span>
                 </button>
               </div>
               <div class="input-message">
@@ -3559,7 +3691,7 @@
               <!-- Don't Know button - bottom centre -->
               <div class="answer-arena__dont-know">
                 <div class="dont-know-btn-wrapper">
-                  <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                  <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-14">🤷 <span class="tooltip" role="tooltip" id="tip-dk-14">Don't know</span></button>
                 </div>
               </div>
 
@@ -3606,7 +3738,7 @@
 
               <div class="answer-arena__dont-know">
                 <div class="dont-know-btn-wrapper">
-                  <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                  <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-15">🤷 <span class="tooltip" role="tooltip" id="tip-dk-15">Don't know</span></button>
                 </div>
               </div>
 
@@ -3642,7 +3774,7 @@
 
               <div class="answer-arena__dont-know">
                 <div class="dont-know-btn-wrapper">
-                  <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                  <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-16">🤷 <span class="tooltip" role="tooltip" id="tip-dk-16">Don't know</span></button>
                 </div>
               </div>
 
@@ -3743,7 +3875,7 @@
               <!-- Don't Know button - bottom centre -->
               <div class="answer-arena__dont-know">
                 <div class="dont-know-btn-wrapper">
-                  <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                  <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-17">🤷 <span class="tooltip" role="tooltip" id="tip-dk-17">Don't know</span></button>
                 </div>
               </div>
 
@@ -3851,7 +3983,7 @@
                   </div>
                   <div class="dropper-top__dont-know">
                     <div class="dont-know-btn-wrapper">
-                      <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                      <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-18">🤷 <span class="tooltip tooltip--below" role="tooltip" id="tip-dk-18">Don't know</span></button>
                     </div>
                   </div>
                 </div>
@@ -3890,7 +4022,7 @@
                   </div>
                   <div class="dropper-top__dont-know">
                     <div class="dont-know-btn-wrapper">
-                      <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                      <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-19">🤷 <span class="tooltip tooltip--below" role="tooltip" id="tip-dk-19">Don't know</span></button>
                     </div>
                   </div>
                 </div>
@@ -3964,7 +4096,7 @@
                   </div>
                   <div class="dropper-top__dont-know">
                     <div class="dont-know-btn-wrapper">
-                      <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                      <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-20">🤷 <span class="tooltip tooltip--below" role="tooltip" id="tip-dk-20">Don't know</span></button>
                     </div>
                   </div>
                 </div>
@@ -4003,7 +4135,7 @@
                   </div>
                   <div class="dropper-top__dont-know">
                     <div class="dont-know-btn-wrapper">
-                      <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+                      <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-21">🤷 <span class="tooltip tooltip--below" role="tooltip" id="tip-dk-21">Don't know</span></button>
                     </div>
                   </div>
                 </div>

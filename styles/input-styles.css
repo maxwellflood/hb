@@ -1,7 +1,9 @@
 /* --- Fluid input tokens --- */
 
 :root {
-  --input-height: clamp(2rem, 1.85rem + 0.5vw, 2.5rem); /* 32px → 40px */
+  /* Medium control height from styles.css - the same height as .btn.
+     Used by the Don't Know button so it matches the input beside it */
+  --input-height: var(--control-height-md); /* 32px → 34px */
   --input-gap: clamp(0.75rem, 0.6rem + 0.5vw, 1.25rem); /* 0.75rem → 1.25rem */
 }
 
@@ -16,6 +18,17 @@
 }
 
 .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--input-gap);
+  width: 100%;
+}
+
+/* Form group stack - several .form-groups in one answer (one group per
+   aspect, e.g. "The line-up", "The toilets"). Goes on .box-A. Spaces the
+   groups by the same --input-gap as the fields inside each group, so the
+   vertical rhythm stays even down the whole answer */
+.form-group-stack {
   display: flex;
   flex-direction: column;
   gap: var(--input-gap);
@@ -53,7 +66,7 @@
   background-color: var(--surface-secondary);
   border: 1px solid var(--border-primary);
   border-radius: 0.5rem;
-  height: var(--input-height);
+  height: var(--control-height-md); /* = .btn */
   padding: 0 10px;
   width: 100%;
   font-family: "Inter", sans-serif;
@@ -64,6 +77,15 @@
   outline: none;
   transition: border-color 0.15s ease;
   appearance: none;
+}
+
+/* Input sizes - each height matches the button of the same size.
+   Font size stays 16px at every size (iOS Safari zooms below 16px) */
+.text-input--sm {
+  height: var(--control-height-sm); /* = .btn-sm */
+}
+.text-input--lg {
+  height: var(--control-height-lg); /* = .btn-lg */
 }
 
 .text-input::placeholder {
@@ -138,9 +160,26 @@
   background-color: var(--surface-secondary);
   border: 1px solid var(--border-primary);
   border-radius: 0.5rem;
-  font-size: 1.125rem; /* 18px emoji - the button size is fixed, so this only enlarges the icon */
+  /* 20px emoji - the same as the XS arena Don't Know button in styles.css,
+     the closest arena size to this one. The button keeps the input's
+     height, so this only sizes the icon */
+  font-size: 1.25rem;
   cursor: pointer;
   transition: border-color 0.15s ease;
+}
+
+/* Beside a small or large input, the Don't Know button takes that input's
+   height (a square), the same way .btn-sm / .btn-lg match .text-input--sm /
+   --lg. Keyed off the input directly before it in the .input-row, so the
+   button needs no size class of its own. The default is set above. */
+.text-input--sm + .dont-know-btn {
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+}
+.text-input--lg + .dont-know-btn {
+  width: var(--control-height-lg);
+  height: var(--control-height-lg);
+  font-size: 1.5rem; /* 24px emoji - as the SM (36px) arena button, the closest size */
 }
 
 .dont-know-btn:hover {
@@ -287,6 +326,7 @@
 .grid-field .dont-know-btn {
   width: calc(var(--size-16) + 2px + 1.4 * var(--p-size-regular));
   height: calc(var(--size-16) + 2px + 1.4 * var(--p-size-regular));
+  font-size: 1.75rem; /* 28px emoji - the same as the RG (40px) arena Don't Know button, the closest arena size */
   align-self: flex-start;
   padding: 0;
   border-radius: var(--radius-m);
@@ -345,6 +385,7 @@
 .grid-wrapper--img .dont-know-btn {
   width: var(--input-height);
   height: var(--input-height);
+  font-size: 1.25rem; /* back to the default 20px emoji (XS), overriding the grid rule */
   aspect-ratio: unset;
   padding: 0;
   align-self: flex-start;

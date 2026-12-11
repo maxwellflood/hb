@@ -10,9 +10,16 @@
    Two variants (text, image) × four states (idle, pressed, swipe-l, swipe-r).
    Used in the swipe-style (Tinderland) question flow.
 
+   Same resting look and pressed colour as .bingo-card and .dropper-card, so
+   a card reads the same whichever question type it appears in.
+
    Layer 1: .tinderland-card              - base card element (text variant by default)
    Layer 2: .tinderland-card--image       - image + label variant modifier
-   States:  .tinderland-card--pressed     - pressed / held down
+   States:  (none)                        - idle: 2px brand border, muted blue fill
+            :hover                        - shadow deepens, 10% → 20%
+            .tinderland-card--pressed     - pressed / held down: vivid blue,
+                                            label turns white, scale 0.95,
+                                            rotate 6°
             .tinderland-card--swipe-l     - swiping left (reject)
             .tinderland-card--swipe-r     - swiping right (prefer)
    ===================================================== */
@@ -27,16 +34,36 @@
   justify-content: center;
   gap: var(--size-8);
   padding: var(--size-8);
-  background-color: var(--surface-primary);
-  border: 1px solid var(--border-primary);
+  /* Resting look - brand border and muted blue fill, as .bingo-card */
+  background-color: var(--surface-brand-muted);
+  border: 2px solid var(--border-highlighted-brand);
   border-radius: var(--radius-m);
   filter: drop-shadow(var(--shadow-card));
   cursor: grab;
+  /* scale and rotate are transitioned, not transform, so a swipe the host
+     app drives through transform is not slowed down */
+  transition:
+    scale 0.12s ease,
+    rotate 0.12s ease,
+    background-color 0.12s ease,
+    filter 0.12s ease;
 }
 
+/* State: Hover - the shadow alone deepens, 10% → 20%, so the card lifts off
+   the arena on approach, as .bingo-card. .tinderland-card--pressed carries
+   the deeper shadow too: a touch drag never fires :hover, so a held card
+   must not drop back to the resting shadow. */
+.tinderland-card:hover,
+.tinderland-card--pressed {
+  filter: drop-shadow(var(--shadow-card-lifted));
+}
+
+/* State: Pressed (live press) - see .tinderland-card--pressed below */
 .tinderland-card:active {
   cursor: grabbing;
-  background-color: var(--surface-secondary);
+  background-color: var(--surface-brand-strong);
+  scale: 0.95;
+  rotate: 6deg;
 }
 
 /* Image variant - top-aligned layout; image fills card width, label sits below */
@@ -70,9 +97,26 @@
   user-select: none;
 }
 
-/* State: Pressed - grey surface, border unchanged */
+/* State: Pressed - vivid brand blue to match the border, border unchanged.
+   Shrinks 5% and tilts 6°, as .bingo-card, so the card reads as picked up;
+   on release it eases back to flat.
+
+   The shrink and tilt use the separate scale and rotate properties rather
+   than transform, so they combine with the Tosser arena's centring (the
+   translate property, see .answer-arena > .tinderland-card) instead of
+   replacing it. The browser applies translate first, then rotate and scale
+   around the card's centre, so the card turns about its own middle. */
 .tinderland-card--pressed {
-  background-color: var(--surface-secondary);
+  background-color: var(--surface-brand-strong);
+  scale: 0.95;
+  rotate: 6deg;
+}
+
+/* State: Pressed - the label turns white so it stays legible on the vivid
+   blue surface */
+.tinderland-card:active .tinderland-card__label,
+.tinderland-card--pressed .tinderland-card__label {
+  color: var(--text-primary-inverted);
 }
 
 /* State: Swipe-left - amber border + yellow tint background (text variant) */
@@ -87,10 +131,11 @@
   background-color: var(--grn-00);
 }
 
-/* Image variant keeps white background on swipe states - only the border changes */
+/* Image variant keeps its resting muted blue background on swipe states -
+   only the border changes */
 .tinderland-card--image.tinderland-card--swipe-l,
 .tinderland-card--image.tinderland-card--swipe-r {
-  background-color: var(--surface-primary);
+  background-color: var(--surface-brand-muted);
 }
 
 /* =====================================================
@@ -191,12 +236,17 @@
 
 /* Swipe card - absolutely centred in the arena.
    Direct-child selector (>) ensures this does not apply to cards inside
-   .tosser__card-stack (the favourites multi-card variant). */
+   .tosser__card-stack (the favourites multi-card variant).
+
+   Centred with the translate property, NOT transform: translate(). The
+   pressed state's rotate and scale are applied before a transform but after
+   translate, so with transform here the card would pivot on the centre of
+   its unshifted box - the bottom-right corner of the card as drawn. */
 .answer-arena > .tinderland-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
+  translate: -50% -50%;
 }
 
 /* =====================================================

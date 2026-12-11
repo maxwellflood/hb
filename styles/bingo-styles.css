@@ -242,15 +242,18 @@
    the eight drop zones. Styled apart from .bingo-target: it carries a
    drop shadow, has no inset within its cell, and takes the grab cursor.
 
-   Pressed state matches the Tinderland card (grey surface) and adds a
-   5% shrink plus a 6° tilt, so the card reads as picked up off the board.
-   Releasing removes the state and the transform eases back to flat.
+   At rest it has a 2px brand border and a muted blue fill, so the card
+   stands apart from the drop zones around it. Pressed turns the surface
+   vivid brand blue to match the border and adds a 5% shrink plus a 6°
+   tilt, so the card reads as picked up off the board. Releasing removes
+   the state and the transform eases back to flat.
 
-   Layer 1: .bingo-card               - the card
+   Layer 1: .bingo-card               - the card (same look for both contents)
    Layer 2: .bingo-card__img          - image variant content (bingo-img_*)
             .bingo-card__label        - text variant content (bingo-text_*)
    States:  :hover                    - shadow deepens, 10% → 20%
-            :active / --pressed       - grabbed: grey, scale 0.95, rotate 6°
+            :active / --pressed       - grabbed: vivid blue, scale 0.95,
+                                        rotate 6°, label turns white
    ===================================================== */
 
 .bingo-card {
@@ -263,8 +266,9 @@
   justify-content: center;
   gap: var(--size-8);
   padding: var(--size-8);
-  background-color: var(--surface-primary);
-  border: 1px solid var(--border-primary);
+  /* Resting look - brand border and muted blue fill */
+  background-color: var(--surface-brand-muted);
+  border: 2px solid var(--border-highlighted-brand);
   border-radius: var(--radius-s);
   overflow: hidden;
   filter: drop-shadow(var(--shadow-card));
@@ -284,16 +288,24 @@
   filter: drop-shadow(var(--shadow-card-lifted));
 }
 
-/* State: Pressed - grabbed. Grey surface, shrinks 5% and tilts 6°, so the
-   card lifts off the board as it is picked up. Both are one transform, and
-   the transition runs in reverse on release, resetting the card to flat.
+/* State: Pressed - grabbed. The surface turns vivid brand blue to match the
+   border, and the card shrinks 5% and tilts 6°, so it lifts off the board
+   as it is picked up. Both are one transform, and the transition runs in
+   reverse on release, resetting the card to flat.
    :active covers the live press; .bingo-card--pressed is the same state
    as a class so it can be previewed or driven by a drag handler. */
 .bingo-card:active,
 .bingo-card--pressed {
-  background-color: var(--surface-secondary);
+  background-color: var(--surface-brand-strong);
   transform: scale(0.95) rotate(6deg);
   cursor: grabbing;
+}
+
+/* State: Pressed, text card - the label turns white so it stays legible on
+   the vivid blue surface. */
+.bingo-card:active .bingo-card__label,
+.bingo-card--pressed .bingo-card__label {
+  color: var(--text-primary-inverted);
 }
 
 /* Image - fills the card and crops to fit (object-fit: cover), so any

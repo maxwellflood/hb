@@ -20,6 +20,7 @@ This file supplements CLAUDE.md with implementation detail so Claude doesn't nee
 | `styles/pie-styles.css` | Pie - slices, dividers |
 | `styles/bubble-styles.css` | Bubble - bubble field, bubble buttons |
 | `styles/switch-nav-styles.css` | Switch Nav - grey track, switch buttons (icon + text, icon only) |
+| `styles/type-styles.css` | Trial text styles from the Figma "Text Style Updates" frame: `.type-question-lg`, `.type-question-md`, `.type-label`, `.type-text-rg`. Linked by `inputs-type-styles.html`, and by `index.html` as a proposed update |
 
 ---
 
@@ -165,10 +166,24 @@ height, 700px → 1100px tall), so vertical gaps tighten on short screens with t
 Existing components still use fixed `--size-*` gaps; these are for new work and
 for converting gaps that should flex with the screen.
 
+### Control Heights (styles.css)
+
+The rendered height of each `.btn` size, so a text input matches the button beside
+it exactly. The buttons set no height of their own (text plus padding); each token
+repeats that sum - button font size × 1.15 (normalize.css `<button>` line-height) +
+8px padding top and bottom - so it follows the fluid font sizes. Change a token if
+the button's font size, line-height or padding changes.
+
+```
+--control-height-sm   --p-size-small × 1.15 + 16px     30px → 32px   .btn-sm → .text-input--sm
+--control-height-md   --p-size-regular × 1.15 + 16px   32px → 34px   .btn    → .text-input
+--control-height-lg   --p-size-large × 1.15 + 16px     34px → 37px   .btn-lg → .text-input--lg
+```
+
 ### Input Tokens (input-styles.css)
 
 ```
---input-height   clamp(2rem → 2.5rem)    32px → 40px
+--input-height   --control-height-md     32px → 34px  (Don't Know button)
 --input-gap      clamp(0.75rem → 1.25rem)
 ```
 
@@ -327,16 +342,39 @@ Defined in `input-styles.css`.
 - `.form-field--invalid` - shows `.input-message`, highlights border blue
 - `.form-field--dont-know` - disables text input when DK button is active
 
+**Sizes** (modifier on `.text-input`): `.text-input--sm` and `.text-input--lg`; none
+is medium. Each is the same height as the button of the same size (`.btn-sm`, `.btn`,
+`.btn-lg`) - see Control Heights. Text stays 16px at every size. A Don't Know
+button directly after the input in an `.input-row` takes the same height (square),
+with no size class of its own (`.text-input--sm + .dont-know-btn`).
+
 **Input + Don't Know button side-by-side:**
 
 ```html
 <div class="input-row">
   <input class="text-input" …>
-  <button class="dont-know-btn" type="button" aria-pressed="false">🤷</button>
+  <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false"
+    aria-label="Don't know" aria-describedby="tip-dk-1">
+    🤷
+    <span class="tooltip" role="tooltip" id="tip-dk-1">Don't know</span>
+  </button>
 </div>
 ```
 
 `.dont-know-btn--active` toggles on the button when selected.
+
+**Every Don't Know button** - in inputs, grids and the answer arena - carries the
+same "Don't know" tooltip (see Tooltip). IDs run `tip-dk-1`, `tip-dk-2` … per page.
+In the Dropper / Dragger header strip it uses `.tooltip--below`. While the
+confirmation menu is open (`.dont-know-btn--active` in a `.dont-know-btn-wrapper`)
+the tooltip is hidden.
+
+**Emoji size** is set per button size: XS 1.25rem (20px), `--sm` 1.5rem, `--rg`
+1.75rem, `--lg` 2rem. The input and grid Don't Know buttons keep the height of the
+input / grid button beside them, and take the emoji of the closest arena size: beside
+a small or default input, or an image grid (30 → 34px) 1.25rem, as XS; beside a
+large input (34 → 37px) 1.5rem, as `--sm`; beside a text grid (about 38 → 40px)
+1.75rem, as `--rg`.
 
 **Form group** (multiple fields stacked):
 
@@ -344,6 +382,17 @@ Defined in `input-styles.css`.
 <div class="form-group">
   <div class="form-field">…</div>
   <div class="form-field">…</div>
+</div>
+```
+
+**Form group stack** (several groups in one answer, one per aspect): add
+`.form-group-stack` to `.box-A`. It spaces the groups by `--input-gap`, the same as
+the fields inside each group.
+
+```html
+<div class="box-A form-group-stack">
+  <div class="form-group">…</div>
+  <div class="form-group">…</div>
 </div>
 ```
 
@@ -456,8 +505,8 @@ The % label (`.progress-indicator .label`) is 14px Inter Medium, trimmed to cap 
 
 | Class | Description |
 |---|---|
-| `.btn` | Base - black bg, white text, `border-radius: --radius-m` |
-| `.btn-lg` / `.btn-sm` | Size variants |
+| `.btn` | Base - black bg, white text, `border-radius: --radius-m`. Height is text plus padding; `.text-input` matches it via `--control-height-md` |
+| `.btn-lg` / `.btn-sm` | Size variants - `.text-input--lg` / `--sm` match them via `--control-height-lg` / `-sm` |
 | `.btn-secondary` | Grey bg, dark text |
 | `.btn-ghost` | Transparent, no padding inline |
 | `.btn-primary-brand` | Blue bg (`--blu-50`) |
@@ -529,8 +578,9 @@ Swipe card for the Tinderland / Tosser question type. Defined in `tinderland-sty
 
 | Modifier | Meaning |
 |---|---|
-| *(none)* | Idle - white surface, grey border |
-| `.tinderland-card--pressed` | Held down - grey surface |
+| *(none)* | Idle - `--surface-brand-muted` surface, 2px `--border-highlighted-brand` border (as `.bingo-card`) |
+| `.tinderland-card:hover` | Pointer over the card - shadow from `--shadow-card` to `--shadow-card-lifted` |
+| `.tinderland-card--pressed` | Held down - deeper shadow, `--surface-brand-strong` (vivid blue), label turns `--text-primary-inverted`, `scale: 0.95` + `rotate: 6deg` (also `:active`). Separate `scale` / `rotate` properties, not `transform`; the Tosser arena centres the card with the `translate` property (not `transform: translate()`) so it turns about its own centre |
 | `.tinderland-card--swipe-l` | Swiping left (reject) - yellow tint, amber border |
 | `.tinderland-card--swipe-r` | Swiping right (prefer) - green tint, green border |
 
@@ -681,7 +731,9 @@ change up.
   border draws over the top, so every zone state reads the same as on a text zone.
   The `alt` text is the zone's accessible name
 - `.bingo-card` - the draggable card; drop shadow, `cursor: grab`. A centred flex
-  column, so whichever content it holds sits in the middle on both axes
+  column, so whichever content it holds sits in the middle on both axes. At rest it
+  has a 2px `--border-highlighted-brand` border and `--surface-brand-muted` fill, so
+  it stands apart from the drop zones around it
 - `.bingo-card__label` - text-card content, in place of `.bingo-card__img`. Answer
   text style (see Typography). Identical to `.tinderland-card__label`, so a text card reads the same on a Bingo board as it
   does on a Tosser card. No variant class on `.bingo-card` itself - swapping the child
@@ -694,7 +746,7 @@ change up.
 | Modifier | Meaning |
 |---|---|
 | `.bingo-card:hover` | Pointer over the card - drop shadow animates from 10% to 20% opacity |
-| `.bingo-card--pressed` | Card grabbed - grey surface, `scale(0.95) rotate(6deg)`; eases back to flat on release (also `:active`) |
+| `.bingo-card--pressed` | Card grabbed - `--surface-brand-strong` (vivid blue, matching the border), label turns `--text-primary-inverted`, `scale(0.95) rotate(6deg)`; eases back to flat on release (also `:active`) |
 | `.bingo-target--drop-active` | Card is being dragged over this zone - brand border, muted blue fill |
 | `.bingo-target--filled` | Card placed here, answer recorded - brand border, subtle blue fill |
 
@@ -804,7 +856,8 @@ the header strip instead.
 - `.dropper-card` - the draggable card. Shrinks to fit its copy and wraps if long.
   `.dropper-card--image` swaps the chip padding for a 4px inset around
   `<img class="dropper-card__img">` (`max-height: 106px` - placeholder until a final
-  spec). Same shadow and press treatment as `.bingo-card`
+  spec). Same resting look (2px brand border, muted blue fill), shadow and press
+  treatment as `.bingo-card`
 - `.answer-dropper-area` - the zone list; `flex: 1` divides the remaining height (or
   width, with `--vertical`) evenly. No scrolling - the zones compress to fit
 - `.horizontal-answer-drop-area` - a Dropper zone: full-width row, label left-aligned,
@@ -826,7 +879,7 @@ border follows the curve.
 | Modifier | Meaning |
 |---|---|
 | `.dropper-card:hover` | Pointer over the card - shadow from `--shadow-card` to `--shadow-card-lifted` |
-| `.dropper-card--pressed` | Card grabbed - grey surface, `scale(0.95) rotate(6deg)` (also `:active`) |
+| `.dropper-card--pressed` | Card grabbed - `--surface-brand-strong` (vivid blue, matching the border), label turns `--text-primary-inverted`, `scale(0.95) rotate(6deg)` (also `:active`) |
 | `.horizontal-answer-drop-area--drop-active` / `.vertical-…--drop-active` | Card is being dragged over this zone - brand border, muted blue fill |
 | `.horizontal-answer-drop-area--filled` / `.vertical-…--filled` | Card placed here, answer recorded - brand border, subtle blue fill |
 
@@ -1355,6 +1408,9 @@ is no way back to the home screens once started.
 
 CSS-only - revealed on `:hover` and `:focus-visible` of `.has-tooltip`. No JavaScript.
 
+`.tooltip--below` puts it under the button with the caret pointing up, for a button
+too close to the top of a clipping container (e.g. the Dropper header strip).
+
 ---
 
 ## Progress Bar
@@ -1415,6 +1471,30 @@ that empties clockwise from 12 o'clock.
   zero it would otherwise leave a dot at 12 o'clock
 - `pathLength="100"` on the `<circle>` is what lets the dash values read as percentages;
   keep it
+
+### Timer Countdown
+
+The Timer Circle with the time left written beside it ("Time Remaining: 00:60").
+
+```html
+<div class="timer-countdown" role="timer" aria-label="Time remaining">
+  <div class="timer-circle" style="--timer-remaining: 75;"><!-- icon + ring, as above --></div>
+  <p class="timer-countdown__text">
+    <span class="timer-countdown__label">Time Remaining:</span>
+    <time class="timer-countdown__time" datetime="PT60S">00:60</time>
+  </p>
+</div>
+```
+
+- `.timer-countdown` - `--surface-secondary` box, 1px `--border-primary` border,
+  `--radius-m` corners, 8px / 16px / 8px / 12px padding, 8px gap. Sized to its content
+- `.timer-countdown--brand` - `--surface-brand-muted` with a `--blu-20` border (Figma's
+  "border-primary-brand", not yet a semantic token)
+- `.timer-countdown__text` - Inter Medium, `--p-size-small`, `-0.02em`, 4px between
+  label and time. Each part is trimmed to cap height, as the progress bar % label
+- `.timer-countdown__time` - tabular figures, so the box keeps its width as the time ticks
+- The outer box carries `role="timer"`; the circle inside has no role of its own. It can
+  be static or `.timer-circle--running`. The host app updates the time text and `datetime`
 
 ---
 

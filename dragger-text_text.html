@@ -69,7 +69,7 @@
 
            This is a static reference. No JavaScript: the drag itself is for
            the host app to implement. The states it needs to apply are:
-             .dropper-card--pressed        - card grabbed (grey, scale 0.95, 6° tilt)
+             .dropper-card--pressed        - card grabbed (vivid blue, scale 0.95, 6° tilt)
                                              (hover is CSS-only: shadow 10% → 20%)
              .vertical-answer-drop-area--drop-active    - card dragged over this zone
              .vertical-answer-drop-area--filled         - card placed, answer recorded
@@ -106,7 +106,7 @@
 
               <!-- START: Dropper Card - Text variant / Idle
                    Same press/hover treatment as .bingo-card. Click and hold
-                   to see the grabbed state (grey surface, shrinks 5%, tilts
+                   to see the grabbed state (vivid blue surface, shrinks 5%, tilts
                    6°, grabbing cursor); releasing eases it back to flat. Add
                    .dropper-card--pressed to hold that state for review.
 
@@ -123,12 +123,14 @@
                 <!-- START: Don't Know Button - Idle (XS, 32px) -->
                 <div class="dont-know-btn-wrapper">
                   <button
-                    class="dont-know-btn"
+                    class="dont-know-btn has-tooltip"
                     type="button"
                     aria-pressed="false"
                     aria-label="Don't know"
+                    aria-describedby="tip-dk-1"
                   >
                     🤷
+                    <span class="tooltip tooltip--below" role="tooltip" id="tip-dk-1">Don't know</span>
                   </button>
                 </div>
                 <!-- END: Don't Know Button -->

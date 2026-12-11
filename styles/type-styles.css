@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Type Styles - trial
+   --------------------------------------------------------------------------
+   Updated text styles from the Figma frame "Text Style Updates". Each class
+   is one Figma text style, named after it, so a developer can match the two.
+
+   Linked by inputs-type-styles.html, after styles.css and
+   input-styles.css, and by index.html, which shows each style on its own
+   as a proposed update. Each class sits on an element alongside its component
+   class (e.g. class="question type-question-lg") and, being linked last,
+   overrides that class's type. Nothing else on the site changes.
+
+   Fluid, on the same system as the rest of the type: sizes from the fluid
+   size tokens, line heights from the fluid line-height tokens (font size
+   plus a fixed amount), letter-spacing in em so it scales with the size.
+     --p-size-large    16px → 18px
+     --p-size-regular  14px → 16px
+     --p-size-small    12px → 14px
+     1.5                 (Question Text Lg / Md, a ratio per the Figma style)
+     --line-height-snug  size + 6px  (labels)
+     --line-height-body  size + 6px → 8px  (body copy, as on p)
+
+   Colour: .type-question-lg is --text-primary (in place of the brand blue
+   on .question). .type-question-md and .type-label are --text-secondary.
+   .type-text-rg keeps the colour of the element it sits on.
+   ========================================================================== */
+
+/* Question Text Lg - the question itself. Inter Medium, 18px, dark.
+   Replaces the Dorian Bold, brand blue .question */
+.type-question-lg {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: var(--p-size-large);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+/* Question Text Md - a part of the question: an aspect ("The line up") or,
+   with no aspects, a subject. Inter Medium, 16px, secondary grey. Replaces .form-label */
+.type-question-md {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: var(--p-size-regular);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+/* Text/Label - a subject under an aspect ("Glastonbury"). Inter Medium,
+   14px, secondary grey. Replaces .form-label--sub */
+.type-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: var(--p-size-small);
+  line-height: var(--line-height-snug);
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+/* Text/Rg - body copy, e.g. the supporting text under a page title.
+   Inter Regular, 16px. The global p with the Figma letter-spacing */
+.type-text-rg {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-size: var(--p-size-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: -0.02em;
+}

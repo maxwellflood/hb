@@ -55,7 +55,7 @@
         <div class="flex-h-wrapper border-wrapper u-p-sm u-mb-rg" style="align-items: flex-start;">
 
           <!-- START: Tinderland Card - Text / Idle
-               Default resting state. White surface, grey border. -->
+               Default resting state. Muted blue surface, 2px brand border. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card">
               <p class="tinderland-card__label">The one I prefer</p>
@@ -65,7 +65,7 @@
           <!-- END: Tinderland Card - Text / Idle -->
 
           <!-- START: Tinderland Card - Text / Pressed
-               Grey surface, grey border. Applied while the card is held down. -->
+               Vivid blue surface, white label, shrinks 5% and tilts 6°. Applied while the card is held down. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card tinderland-card--pressed">
               <p class="tinderland-card__label">The one I prefer</p>
@@ -103,7 +103,7 @@
         <div class="flex-h-wrapper border-wrapper u-p-sm" style="align-items: flex-start;">
 
           <!-- START: Tinderland Card - Image / Idle
-               White surface, grey border. Image fills card width at its natural aspect ratio. -->
+               Muted blue surface, 2px brand border. Image fills card width at its natural aspect ratio. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card tinderland-card--image">
               <img class="tinderland-card__img" src="images/3x4-image.png" alt="Placeholder image" />
@@ -114,7 +114,7 @@
           <!-- END: Tinderland Card - Image / Idle -->
 
           <!-- START: Tinderland Card - Image / Pressed
-               Grey surface, grey border. Image and label unchanged. -->
+               Vivid blue surface, white label, shrinks 5% and tilts 6°. Image unchanged. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card tinderland-card--image tinderland-card--pressed">
               <img class="tinderland-card__img" src="images/3x4-image.png" alt="Placeholder image" />
@@ -125,7 +125,7 @@
           <!-- END: Tinderland Card - Image / Pressed -->
 
           <!-- START: Tinderland Card - Image / Swipe-left
-               White surface (background unchanged), amber border only. -->
+               Muted blue surface (background unchanged), amber border only. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card tinderland-card--image tinderland-card--swipe-l">
               <img class="tinderland-card__img" src="images/3x4-image.png" alt="Placeholder image" />
@@ -136,7 +136,7 @@
           <!-- END: Tinderland Card - Image / Swipe-left -->
 
           <!-- START: Tinderland Card - Image / Swipe-right
-               White surface (background unchanged), green border only. -->
+               Muted blue surface (background unchanged), green border only. -->
           <div style="display: flex; flex-direction: column; gap: 8px;">
             <div class="tinderland-card tinderland-card--image tinderland-card--swipe-r">
               <img class="tinderland-card__img" src="images/3x4-image.png" alt="Placeholder image" />
@@ -256,7 +256,7 @@
           <!-- XS - 32px, base size, no modifier needed -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-1">🤷 <span class="tooltip" role="tooltip" id="tip-dk-1">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">XS</p>
           </div>
@@ -264,7 +264,7 @@
           <!-- SM - 36px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--sm" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--sm has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-2">🤷 <span class="tooltip" role="tooltip" id="tip-dk-2">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">SM</p>
           </div>
@@ -272,7 +272,7 @@
           <!-- RG - 40px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--rg" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--rg has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-3">🤷 <span class="tooltip" role="tooltip" id="tip-dk-3">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">RG</p>
           </div>
@@ -280,7 +280,7 @@
           <!-- LG - 48px -->
           <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <div class="dont-know-btn-wrapper">
-              <button class="dont-know-btn dont-know-btn--lg" type="button" aria-pressed="false" aria-label="Don't know">🤷</button>
+              <button class="dont-know-btn dont-know-btn--lg has-tooltip" type="button" aria-pressed="false" aria-label="Don't know" aria-describedby="tip-dk-4">🤷 <span class="tooltip" role="tooltip" id="tip-dk-4">Don't know</span></button>
             </div>
             <p class="small txt-tertiary">LG</p>
           </div>
@@ -299,11 +299,12 @@
                Default resting state. Grey surface, grey border. Blue border on hover (CSS :hover). -->
           <div class="dont-know-btn-wrapper">
             <button
-              class="dont-know-btn"
+              class="dont-know-btn has-tooltip"
               type="button"
               aria-pressed="false"
               aria-label="Don't know"
-            >🤷</button>
+              aria-describedby="tip-dk-5"
+            >🤷 <span class="tooltip" role="tooltip" id="tip-dk-5">Don't know</span></button>
           </div>
           <!-- END: Don't Know Button - Idle -->
 
@@ -323,11 +324,12 @@
                  Menu button hover/hit states are CSS :hover and :active only - not shown statically. -->
             <div class="dont-know-btn-wrapper">
               <button
-                class="dont-know-btn dont-know-btn--active"
+                class="dont-know-btn dont-know-btn--active has-tooltip"
                 type="button"
                 aria-pressed="true"
                 aria-label="Don't know"
-              >🤷</button>
+                aria-describedby="tip-dk-6"
+              >🤷 <span class="tooltip" role="tooltip" id="tip-dk-6">Don't know</span></button>
 
               <!-- Confirmation menu - shown when aria-pressed="true" -->
               <div class="dont-know-menu" role="dialog" aria-label="Confirm selection">
